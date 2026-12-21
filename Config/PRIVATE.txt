@@ -1,0 +1,17 @@
+# ===== 1. 指定打包的轻量实用插件 =====
+CONFIG_PACKAGE_luci-app-lucky=y
+CONFIG_PACKAGE_luci-app-upnp=y
+CONFIG_PACKAGE_luci-app-ttyd=y
+CONFIG_PACKAGE_luci-proto-wireguard=y
+CONFIG_PACKAGE_wireguard-tools=y
+CONFIG_PACKAGE_luci-app-frpc=y
+
+# ===== 2. 剔除主路由用不上的冗余插件（保持纯净） =====
+CONFIG_PACKAGE_luci-app-homeproxy=n
+CONFIG_PACKAGE_sing-box=n
+CONFIG_PACKAGE_luci-app-samba4=n
+CONFIG_PACKAGE_luci-app-diskmanager=n
+CONFIG_PACKAGE_luci-app-gecoosac=n
+CONFIG_PACKAGE_luci-app-natmapt=n
+CONFIG_PACKAGE_luci-app-autoreboot=n
+CONFIG_PACKAGE_luci-app-wolultra=n
