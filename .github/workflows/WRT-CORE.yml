@@ -197,12 +197,11 @@ jobs:
 
           make defconfig -j$(nproc) && make clean -j$(nproc)
 
-      - name: Prepare Rust Toolchain
-        if: ${{ !inputs.WRT_TEST }}
-        run: |
-          cd ./wrt/
-
-          $GITHUB_WORKSPACE/.github/scripts/prepare-rust.sh
+          if [[ "$WRT_TEST" != 'true' ]]; then
+            for symbol in CONFIG_USE_RUST_TOOLCHAIN CONFIG_USE_RUST_PREBUILT; do
+              grep -qx "${symbol}=y" .config || { echo "Missing ${symbol}=y in .config" >&2; exit 1; }
+            done
+          fi
 
       - name: Download Packages
         if: ${{ !inputs.WRT_TEST }}

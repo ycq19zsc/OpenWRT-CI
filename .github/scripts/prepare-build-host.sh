@@ -56,6 +56,11 @@ printf 'int wrt_bpf_smoke(void) { return 0; }\n' > "$LLVM_SMOKE/smoke.c"
 sed -i '/^CONFIG_BPF_TOOLCHAIN_/d; /^# CONFIG_BPF_TOOLCHAIN_.* is not set$/d' .config
 printf 'CONFIG_BPF_TOOLCHAIN_HOST=y\nCONFIG_BPF_TOOLCHAIN_HOST_PATH="%s"\n' "$LLVM_ROOT" >> .config
 
+# The packages feed no longer provides rust/host; use the prebuilt Rust
+# toolchain installed by the main tree's tools/rust for every target.
+sed -i '/^CONFIG_RUST_TOOLCHAIN/d; /^# CONFIG_RUST_TOOLCHAIN.* is not set$/d' .config
+printf 'CONFIG_RUST_TOOLCHAINOPTS=y\nCONFIG_RUST_TOOLCHAIN_PREBUILT=y\n' >> .config
+
 REPORT_DIR="${GITHUB_WORKSPACE:-$PWD}/build-reports"
 mkdir -p "$REPORT_DIR"
 {
@@ -68,4 +73,5 @@ mkdir -p "$REPORT_DIR"
 	fi
 	printf 'BPF LLVM prefix: %s\n' "$LLVM_ROOT"
 	"$LLVM_ROOT/bin/clang" --version
+	printf 'Rust toolchain: prebuilt via tools/rust\n'
 } | tee "$REPORT_DIR/host-toolchains.txt"
